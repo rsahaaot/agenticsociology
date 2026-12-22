@@ -1,0 +1,302 @@
+{
+  "studyA_paf": {
+    "overall": {
+      "PAF_miettinen_adj": 21.2,
+      "PAF_miettinen_adj_lo": 15.5,
+      "PAF_miettinen_adj_hi": 26.5,
+      "excess_miettinen_pts": 8.5,
+      "pc_exposed_among_cases": 81.7,
+      "exposure": 77.0,
+      "aPR": 1.35,
+      "PAF_adj": 21.2,
+      "PAF_adj_lo": 15.3,
+      "PAF_adj_hi": 26.9,
+      "PAF_crude_levin": 20.3,
+      "PAF_crude_miettinen": 20.3,
+      "risk_difference_pts": 10.7,
+      "implied_prevalence": 40.1,
+      "excess_cases_pts": 8.5
+    },
+    "female": {
+      "PAF_miettinen_adj": 20.6,
+      "PAF_miettinen_adj_lo": 13.9,
+      "PAF_miettinen_adj_hi": 26.7,
+      "excess_miettinen_pts": 10.9,
+      "pc_exposed_among_cases": 84.8,
+      "exposure": 81.8,
+      "aPR": 1.32,
+      "PAF_adj": 20.7,
+      "PAF_adj_lo": 13.8,
+      "PAF_adj_hi": 27.2,
+      "PAF_crude_levin": 16.4,
+      "PAF_crude_miettinen": 16.4,
+      "risk_difference_pts": 10.7,
+      "implied_prevalence": 53.2,
+      "excess_cases_pts": 11.0
+    },
+    "male": {
+      "PAF_miettinen_adj": 22.3,
+      "PAF_miettinen_adj_lo": 12.5,
+      "PAF_miettinen_adj_hi": 31.0,
+      "excess_miettinen_pts": 6.3,
+      "pc_exposed_among_cases": 76.8,
+      "exposure": 72.9,
+      "aPR": 1.41,
+      "PAF_adj": 23.0,
+      "PAF_adj_lo": 12.5,
+      "PAF_adj_hi": 32.6,
+      "PAF_crude_levin": 14.4,
+      "PAF_crude_miettinen": 14.4,
+      "risk_difference_pts": 5.5,
+      "implied_prevalence": 28.0,
+      "excess_cases_pts": 6.4
+    }
+  },
+  "studyA_context": {
+    "sadness_2023": 40,
+    "sadness_2025": 33,
+    "change_pts": -7,
+    "rel_change_pct": -17.5,
+    "hourly_use_2023": 37,
+    "hourly_use_2025": 36,
+    "max_attributable_pts_2023": 8.5
+  },
+  "studyB_dose_response": {
+    "internalizing_only": {
+      "7.5": {
+        "slope_per_hour": 0.0922,
+        "RR_per_hour": 1.097,
+        "RR_per_hour_lo": 1.047,
+        "RR_per_hour_hi": 1.148,
+        "Q_linear": 2.3,
+        "log_slope": 0.284,
+        "RR_per_unit_log1p": 1.328,
+        "Q_log": 0.792,
+        "p_Q_linear": 0.513,
+        "p_Q_log": 0.851,
+        "RR_at_3h_linear": 1.32,
+        "RR_at_3h_log": 1.48
+      },
+      "9.0": {
+        "slope_per_hour": 0.0799,
+        "RR_per_hour": 1.083,
+        "RR_per_hour_lo": 1.04,
+        "RR_per_hour_hi": 1.128,
+        "Q_linear": 2.964,
+        "log_slope": 0.274,
+        "RR_per_unit_log1p": 1.315,
+        "Q_log": 0.87,
+        "p_Q_linear": 0.397,
+        "p_Q_log": 0.833,
+        "RR_at_3h_linear": 1.27,
+        "RR_at_3h_log": 1.46
+      }
+    },
+    "comorbid": {
+      "7.5": {
+        "slope_per_hour": 0.1403,
+        "RR_per_hour": 1.151,
+        "RR_per_hour_lo": 1.11,
+        "RR_per_hour_hi": 1.193,
+        "Q_linear": 6.025,
+        "log_slope": 0.4259,
+        "RR_per_unit_log1p": 1.531,
+        "Q_log": 1.193,
+        "p_Q_linear": 0.11,
+        "p_Q_log": 0.755,
+        "RR_at_3h_linear": 1.52,
+        "RR_at_3h_log": 1.8
+      },
+      "9.0": {
+        "slope_per_hour": 0.122,
+        "RR_per_hour": 1.13,
+        "RR_per_hour_lo": 1.094,
+        "RR_per_hour_hi": 1.166,
+        "Q_linear": 8.409,
+        "log_slope": 0.4117,
+        "RR_per_unit_log1p": 1.509,
+        "Q_log": 1.362,
+        "p_Q_linear": 0.038,
+        "p_Q_log": 0.714,
+        "RR_at_3h_linear": 1.44,
+        "RR_at_3h_log": 1.77
+      }
+    }
+  },
+  "studyB_gls_sensitivity": {
+    "internalizing_only": {
+      "0.0": {
+        "M1": {
+          "beta": 0.0922,
+          "se": 0.0236,
+          "Q": 2.3,
+          "p": 0.513,
+          "RR_per_hour": 1.097,
+          "RR_lo": 1.047,
+          "RR_hi": 1.148
+        },
+        "M2": {
+          "beta": 0.284,
+          "se": 0.0694,
+          "Q": 0.79,
+          "p": 0.851,
+          "RR_3h": 1.48
+        }
+      },
+      "0.3": {
+        "M1": {
+          "beta": 0.0741,
+          "se": 0.0258,
+          "Q": 2.11,
+          "p": 0.55,
+          "RR_per_hour": 1.077,
+          "RR_lo": 1.024,
+          "RR_hi": 1.133
+        },
+        "M2": {
+          "beta": 0.2529,
+          "se": 0.082,
+          "Q": 0.84,
+          "p": 0.839,
+          "RR_3h": 1.42
+        }
+      },
+      "0.6": {
+        "M1": {
+          "beta": 0.0593,
+          "se": 0.0226,
+          "Q": 2.01,
+          "p": 0.57,
+          "RR_per_hour": 1.061,
+          "RR_lo": 1.015,
+          "RR_hi": 1.109
+        },
+        "M2": {
+          "beta": 0.2183,
+          "se": 0.0773,
+          "Q": 0.91,
+          "p": 0.822,
+          "RR_3h": 1.35
+        }
+      }
+    },
+    "comorbid": {
+      "0.0": {
+        "M1": {
+          "beta": 0.1403,
+          "se": 0.0183,
+          "Q": 6.03,
+          "p": 0.11,
+          "RR_per_hour": 1.151,
+          "RR_lo": 1.11,
+          "RR_hi": 1.193
+        },
+        "M2": {
+          "beta": 0.4259,
+          "se": 0.0533,
+          "Q": 1.19,
+          "p": 0.755,
+          "RR_3h": 1.8
+        }
+      },
+      "0.3": {
+        "M1": {
+          "beta": 0.1185,
+          "se": 0.0201,
+          "Q": 5.8,
+          "p": 0.122,
+          "RR_per_hour": 1.126,
+          "RR_lo": 1.082,
+          "RR_hi": 1.171
+        },
+        "M2": {
+          "beta": 0.3962,
+          "se": 0.0631,
+          "Q": 1.26,
+          "p": 0.738,
+          "RR_3h": 1.73
+        }
+      },
+      "0.6": {
+        "M1": {
+          "beta": 0.1004,
+          "se": 0.0176,
+          "Q": 6.06,
+          "p": 0.109,
+          "RR_per_hour": 1.106,
+          "RR_lo": 1.068,
+          "RR_hi": 1.144
+        },
+        "M2": {
+          "beta": 0.3631,
+          "se": 0.0595,
+          "Q": 1.35,
+          "p": 0.717,
+          "RR_3h": 1.65
+        }
+      }
+    }
+  },
+  "studyC_effects": {
+    "Orben2019_upper": {
+      "r": 0.063,
+      "R2_pct": 0.4,
+      "d": 0.13,
+      "CLES_pct": 53.6,
+      "BESD_low": 46.8,
+      "BESD_high": 53.2
+    },
+    "Fassi2024_time_clinical": {
+      "r": 0.08,
+      "R2_pct": 0.64,
+      "d": 0.16,
+      "CLES_pct": 54.5,
+      "BESD_low": 46.0,
+      "BESD_high": 54.0
+    },
+    "Teague2026_low": {
+      "r": 0.09,
+      "R2_pct": 0.81,
+      "d": 0.18,
+      "CLES_pct": 55.1,
+      "BESD_low": 45.5,
+      "BESD_high": 54.5
+    },
+    "Typical_r_0.11": {
+      "r": 0.11,
+      "R2_pct": 1.21,
+      "d": 0.22,
+      "CLES_pct": 56.2,
+      "BESD_low": 44.5,
+      "BESD_high": 55.5
+    },
+    "Fassi2024_engagement_clinical": {
+      "r": 0.12,
+      "R2_pct": 1.44,
+      "d": 0.24,
+      "CLES_pct": 56.8,
+      "BESD_low": 44.0,
+      "BESD_high": 56.0
+    },
+    "Teague2026_high": {
+      "r": 0.21,
+      "R2_pct": 4.41,
+      "d": 0.43,
+      "CLES_pct": 61.9,
+      "BESD_low": 39.5,
+      "BESD_high": 60.5
+    },
+    "Burnell2025_RCT_g_as_r": {
+      "r": 0.085,
+      "R2_pct": 0.72,
+      "d": 0.17,
+      "CLES_pct": 54.8,
+      "BESD_low": 45.8,
+      "BESD_high": 54.2
+    }
+  },
+  "studyD_trend": {
+    "rise_2015_2021": 12,
+    "fall_2021_2025": -9
+  }
+}

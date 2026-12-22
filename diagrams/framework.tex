@@ -1,0 +1,28 @@
+% Fig. 1 -- conceptual framework (black and white, column width)
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, thick, fill=white, minimum height=0.9cm, align=center, text width=2.75cm, inner sep=2pt},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  loop/.style={-{Stealth[length=2mm]}, thick, dashed},
+  lab/.style={fill=white, inner sep=1pt, font=\scriptsize\itshape}
+]
+\foreach \y/\t in {0/System, -1.75/Social, -3.5/Person}{
+  \draw[rounded corners=2pt] (0,\y-0.72) rectangle (8.6,\y+0.72);
+  \node[rotate=90, font=\scriptsize\bfseries] at (0.32,\y) {\t};
+}
+\node[box] (rank)    at (2.6, 0)    {Ranking objective\\(engagement, value)};
+\node[box] (design)  at (6.3, 0)    {Design features\\(feed, metrics)};
+\node[box] (peer)    at (2.6,-1.75) {Peer networks\\and norms};
+\node[box] (content) at (6.3,-1.75) {Content mix (friends,\\comparison, conflict)};
+\node[box] (dev)     at (2.6,-3.5)  {Developmental\\sensitivity};
+\node[box] (wb)      at (6.3,-3.5)  {Mental well-being};
+\draw[arr] (design.south) -- (content.north);
+\draw[arr] (rank.east) -- (4.45,0) -- (4.45,-1.55) -- (4.80,-1.55);
+\draw[arr] ($(peer.east)+(0,-0.2)$) -- (4.80,-1.95);
+\draw[arr] (content.south) -- (wb.north);
+\draw[arr] (dev.east) -- (wb.west);
+\draw[loop] (wb.east) -- (8.25,-3.5) -- (8.25,0.98) -- (2.6,0.98) -- (rank.north);
+\node[lab] at (5.6,0.98) {loop 1: mood shapes what is engaged with and learned};
+\draw[loop] (wb.south) -- (6.3,-4.55) -- (0.85,-4.55) -- (0.85,-1.75) -- (peer.west);
+\node[lab] at (3.6,-4.55) {loop 2: mood spreads along friendship ties};
+\end{tikzpicture}

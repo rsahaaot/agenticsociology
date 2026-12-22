@@ -1,0 +1,12 @@
+indicator,year,percent,ci_low,ci_high,source
+persistent_sadness_or_hopelessness,2015,30,28,32,CDC Youth Health in Focus Technical Notes and Data Tables 2015-2025 (2026)
+persistent_sadness_or_hopelessness,2017,31,30,33,CDC Youth Health in Focus Technical Notes and Data Tables 2015-2025 (2026)
+persistent_sadness_or_hopelessness,2019,37,35,38,CDC Youth Health in Focus Technical Notes and Data Tables 2015-2025 (2026)
+persistent_sadness_or_hopelessness,2021,42,41,44,CDC Youth Health in Focus Technical Notes and Data Tables 2015-2025 (2026)
+persistent_sadness_or_hopelessness,2023,40,38,42,CDC Youth Health in Focus Technical Notes and Data Tables 2015-2025 (2026)
+persistent_sadness_or_hopelessness,2025,33,31,35,CDC Youth Health in Focus Technical Notes and Data Tables 2015-2025 (2026)
+poor_mental_health,2021,29,28,31,CDC Youth Health in Focus Technical Notes and Data Tables 2015-2025 (2026)
+poor_mental_health,2023,29,27,30,CDC Youth Health in Focus Technical Notes and Data Tables 2015-2025 (2026)
+poor_mental_health,2025,23,21,25,CDC Youth Health in Focus Technical Notes and Data Tables 2015-2025 (2026)
+social_media_hourly_or_more,2023,37,35,39,CDC Youth Health in Focus Technical Notes and Data Tables 2015-2025 (2026)
+social_media_hourly_or_more,2025,36,34,38,CDC Youth Health in Focus Technical Notes and Data Tables 2015-2025 (2026)

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Digital Youth Culture and Mental Well-Being: An Agent-based Computational Analysis (code and data)"
+type: software
+authors:
+  - given-names: Mousumi
+    family-names: Saha
+    affiliation: "Lovely Professional University, India"
+  - given-names: Gulshan
+    family-names: Kumar
+    affiliation: "Lovely Professional University, India"
+  - given-names: Rahul
+    family-names: Saha
+    affiliation: "Lovely Professional University, India"
+    email: rahul.18818@lpu.co.in
+  - given-names: Brady
+    family-names: Lund
+    affiliation: "University of North Texas, USA"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-15"
+keywords:
+  - agent-based modeling
+  - adolescent mental health
+  - recommender systems
+  - AI companions
+  - computational social science

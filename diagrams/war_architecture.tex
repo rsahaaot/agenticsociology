@@ -1,0 +1,26 @@
+% WAR architecture: ranking objective (A), guardrail (B) and session control (C)
+% are separate modules, matching the factorial evaluation (black and white)
+\begin{tikzpicture}[
+  font=\footnotesize,
+  sig/.style={draw, thick, fill=white, text width=2.3cm, align=center, minimum height=0.95cm, inner sep=2pt},
+  blk/.style={draw, thick, fill=white, align=center, inner sep=3pt, minimum height=0.75cm},
+  arr/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[sig] (eng)  at (1.4,0) {Engagement model\\$\hat p_{ui}$};
+\node[sig] (val)  at (4.3,0) {Stated-value surveys\\$v_{u,k}$};
+\node[sig] (mood) at (7.2,0) {Opt-in mood check-ins\\$\hat\Delta_{u,k}$};
+\node[blk, double, minimum width=8.4cm] (A) at (4.3,-1.45) {\textbf{A. Ranking objective} $s^{\mathrm{obj}}_{ui}$};
+\foreach \n/\x in {eng/1.4, val/4.3, mood/7.2} \draw[arr] (\n.south) -- (\x,-1.075);
+\node[sig] (flag) at (1.4,-2.85) {At-risk flag $\hat{\mathcal V}$\\(on device, opt-in)};
+\node[blk, minimum width=5.5cm] (B) at (5.75,-2.85) {\textbf{B. Vulnerability guardrail} ($-\gamma$)};
+\draw[arr] (5.75,-1.825) -- (B.north);
+\draw[arr] (flag.east) -- (B.west);
+\node[blk, dashed, minimum width=5.5cm, text width=5.2cm] (C) at (5.75,-4.25) {\textbf{C. Session control} (optional):\\soft stop cue \emph{or} hard daily limit};
+\draw[arr] (B.south) -- (C.north);
+\node[blk, very thick, minimum width=8.4cm] (feed) at (4.3,-5.6) {Feed shown to the adolescent};
+\draw[arr] (C.south) -- (5.75,-5.225);
+\draw[arr, dashed] (feed.east) -- (8.95,-5.6) -- (8.95,0.8) -- (7.2,0.8) -- (mood.north);
+\node[fill=white, inner sep=1pt, font=\scriptsize\itshape] at (8.1,0.8) {feedback};
+\node[draw, dashed, text width=8.3cm, align=center, font=\scriptsize, inner sep=3pt] at (4.3,-6.6)
+  {Governance: age-tier defaults $\cdot$ user controls\\ independent audits $\cdot$ researcher data access};
+\end{tikzpicture}

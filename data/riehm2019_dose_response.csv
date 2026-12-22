@@ -1,0 +1,11 @@
+category,hours_low,hours_high,n,outcome,aRRR,lo,hi
+none,0,0,1125,internalizing_only,1.00,,
+le30min,0,0.5,2082,internalizing_only,1.23,0.89,1.71
+30min_3h,0.5,3,2000,internalizing_only,1.37,0.96,1.94
+3h_6h,3,6,817,internalizing_only,1.60,1.11,2.31
+gt6h,6,,571,internalizing_only,1.78,1.15,2.77
+none,0,0,1125,comorbid,1.00,,
+le30min,0,0.5,2082,comorbid,1.27,0.97,1.67
+30min_3h,0.5,3,2000,comorbid,1.59,1.23,2.05
+3h_6h,3,6,817,comorbid,2.01,1.51,2.66
+gt6h,6,,571,comorbid,2.44,1.73,3.43

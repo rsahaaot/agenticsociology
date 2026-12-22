@@ -1,0 +1,8 @@
+group,outcome,exposure_pct,exposure_lo,exposure_hi,prev_frequent,prev_frequent_lo,prev_frequent_hi,prev_less,prev_less_lo,prev_less_hi,PR,PR_lo,PR_hi,aPR,aPR_lo,aPR_hi
+overall,persistent_sadness,77.0,73.5,80.1,42.6,40.4,44.8,31.9,25.3,39.3,1.33,1.07,1.65,1.35,1.23,1.47
+female,persistent_sadness,81.8,77.6,85.3,55.1,52.3,57.9,44.4,37.0,52.1,1.24,1.05,1.46,1.32,1.20,1.46
+male,persistent_sadness,72.9,69.8,75.8,29.5,27.8,31.3,24.0,17.8,31.5,1.23,0.92,1.64,1.41,1.20,1.67
+overall,electronic_bullying,77.0,73.5,80.1,17.0,15.7,18.4,15.9,8.1,28.7,1.07,0.57,2.02,1.54,1.26,1.88
+overall,bullied_at_school,77.0,73.5,80.1,19.9,18.3,21.4,19.0,12.9,27.1,1.05,0.72,1.52,1.31,1.12,1.53
+overall,considered_suicide,77.0,73.5,80.1,20.2,18.8,21.8,18.7,12.8,26.6,1.08,0.75,1.55,1.21,1.06,1.37
+overall,attempted_suicide,77.0,73.5,80.1,9.5,8.4,10.8,9.5,6.6,13.5,1.00,0.70,1.43,1.11,0.89,1.39
