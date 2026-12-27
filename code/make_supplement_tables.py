@@ -57,7 +57,7 @@ table("tab:s_yrbs23", "YRBS 2023 Inputs: Frequent Social Media Use and Outcomes 
       "Frequent use: several times a day or more. Prevalence in percent. aPR adjusted for sex, grade, race and ethnicity, and sexual identity in the source.")
 tr = pd.read_csv(os.path.join(D, "yrbs_trends.csv"))
 rows = [f"{r.indicator.replace('_', ' ')} & {r.year} & {r.percent} & {r.ci_low}--{r.ci_high}" for _, r in tr.iterrows()]
-table("tab:s_trend", "YRBS Trend Inputs, 2015--2025 \\textsuperscript{\\ref{fn:cdc2026yhif}}", "@{}lrrr@{}", "Indicator & Year & \\% & 95\\% CI", rows)
+table("tab:s_trend", "YRBS Trend Inputs, 2015--2025 \\citep{cdc2026yhif}", "@{}lrrr@{}", "Indicator & Year & \\% & 95\\% CI", rows)
 dr = pd.read_csv(os.path.join(D, "riehm2019_dose_response.csv"))
 rows = [f"{r.outcome.replace('_', ' ')} & {r.category.replace('_', ' ')} & {int(r.n)} & " +
         (f"{r.aRRR:.2f} ({r.lo:.2f}--{r.hi:.2f})" if r.lo == r.lo else "1.00 (reference)") for _, r in dr.iterrows()]
@@ -163,3 +163,57 @@ for line in L:
 for name, lines in parts.items():
     open(os.path.join(OUT, f"supplementary_tables_{name}.tex"), "w").write("\n".join(lines) + "\n")
 print("written", list(parts))
+
+# ---------------------------------------------------------------- robustness (Model 1)
+RB = J("results_robustness_d.json")
+S = RB["summary"]
+NAMES = [("true", "True estimate"), ("noise_0.5", "Noise, SD 50\\%"), ("noise_1.0", "Noise, SD 100\\%"),
+         ("shrink_0.5", "Shrunk by half"), ("pooled", "Population average"),
+         ("flip_0.2", "Sign flipped, 20\\% of users"), ("flip_0.4", "Sign flipped, 40\\% of users"),
+         ("random", "Random"), ("values_only", "Values only (no mood term)")]
+R = []
+w = R.append
+w(r"\begin{table}[h]")
+w(r"\caption{Model 1: WAR Under Wrong Beliefs About Mood Effects (30 Paired Runs, 95\% CI)}")
+w(r"\label{tab:s_belief}")
+w(r"\centering\footnotesize")
+w(r"\begin{adjustbox}{max width=\textwidth}")
+w(r"\begin{tabular}{@{}lcccccc@{}}")
+w(r"\toprule")
+w(r"Condition & $\Delta W$ (SD) & Harmed group (SD) & Decline (\%) & Items/day & Gain over Eng.+Hard 24 & Wins \\")
+w(r"\midrule")
+def row(lbl, k):
+    v = S[k]
+    return (f"{lbl} & {ci(v['mean_dW'])} & {ci(v['harmed_dW'])} & {num(v['decline_pct'][0],1)} & "
+            f"{num(v['items_per_day'][0],1)} & {ci(v['gain_vs_engage_hard24'])} & {v['wins_vs_engage_hard24']} \\\\")
+w(row("Engagement", "ENGAGE")); w(row("Engagement + Hard 24", "ENGAGE+HARD24"))
+w(r"\midrule\multicolumn{7}{@{}l}{\textit{WAR objective, no session control}}\\")
+for k, lbl in NAMES:
+    w(row(lbl, f"WAR[{k}]"))
+w(r"\midrule\multicolumn{7}{@{}l}{\textit{WAR objective with hard 24-item limit}}\\")
+for k, lbl in NAMES:
+    w(row(lbl, f"WAR[{k}]+HARD24"))
+w(r"\bottomrule\end{tabular}")
+w(r"\end{adjustbox}")
+w(r"\par\smallskip\parbox{0.92\linewidth}{\scriptsize Gain: paired difference in $\Delta W$ from engagement ranking with a hard 24-item limit. Wins: runs (of 30) in which the condition beats that reference. Decline: share of agents falling by more than 0.25 SD.}")
+w(r"\end{table}")
+P_ = RB["pattern"]; dr = P_["dose_response"]
+w(r"\begin{table}[h]")
+w(r"\caption{Model 1: Out-of-Sample Dose--Response Check Under Engagement Ranking (30 Runs Pooled)}")
+w(r"\label{tab:s_dose}")
+w(r"\centering\footnotesize")
+w(r"\begin{tabular}{@{}lccccc@{}}")
+w(r"\toprule")
+w(r"Use quintile & 1 & 2 & 3 & 4 & 5 \\")
+w(r"\midrule")
+w("Mean items/day & " + " & ".join(num(x, 1) for x in dr["items_mid"]) + r" \\")
+w("Risk of $W<-1$ (\\%) & " + " & ".join(num(x, 1) for x in dr["risk_pct"]) + r" \\")
+w("Risk ratio & " + " & ".join(num(x, 2) for x in dr["rr"]) + r" \\")
+w(r"\bottomrule\end{tabular}")
+f1, f2 = dr["fits"]["M1_linear"], dr["fits"]["M2_concave"]
+w(r"\par\smallskip\parbox{0.92\linewidth}{\scriptsize Weighted fits of $\log$RR on dose above quintile 1: linear $Q=" + num(f1["Q"], 2) +
+  r"$; concave $\log(1+x/10)$ $Q=" + num(f2["Q"], 2) + r"$ (3 df). Correlation of items with final $W$: $r=" + num(P_["r_items_W"][0], 3) +
+  r"$; of engaged items with final $W$: $r=" + num(P_["r_engaged_W"][0], 3) + r"$.}")
+w(r"\end{table}")
+open(os.path.join(OUT, "supplementary_tables_robustness.tex"), "w").write("\n".join(R) + "\n")
+print("written robustness")

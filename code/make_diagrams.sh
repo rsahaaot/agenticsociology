@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Renders the two TikZ diagrams to 600-dpi PNG files in ../figures.
+# Renders the TikZ framework diagram to 600-dpi PNG files in ../figures.
 # Needs pdflatex (TeX Live) and pdftoppm (Poppler).
 set -e
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
-for name in framework war_architecture; do
+for name in framework; do
   cat > "$tmp/$name.tex" <<TEX
 \documentclass[border=4pt]{standalone}
 \usepackage{tikz}

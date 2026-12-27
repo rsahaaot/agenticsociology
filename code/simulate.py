@@ -55,7 +55,7 @@ P = dict(
 TYPES = ["Friends", "Entertainment", "Comparison", "Outrage", "Support"]
 PREVAL = np.array([0.22, 0.30, 0.20, 0.15, 0.13])   # share of supply
 BASE_LOGIT = np.array([0.2, 0.3, 0.6, 0.8, -0.4])   # engagement pull
-LOWW_PULL = np.array([0.0, 0.05, 0.2, 0.2, 0.0])   # extra pull when W low
+LOWW_PULL = np.array([0.0, 0.05, 0.2, 0.2, 0.0])   # extra pull at low W
 STATED = np.array([0.8, 0.5, 0.2, 0.1, 0.7])        # stated value (0-1)
 # per-item well-being effect by susceptibility group (rows) and type (cols)
 # groups: 0 = benefit (46%), 1 = neutral (44%), 2 = harmed (10%)
@@ -100,12 +100,34 @@ def run(policy, seed, lam=1.0, scale=None, return_agents=False, spec=None):
     W0 = rng.normal(0, 1, N)
     W = W0.copy()
     eff = EFFECT[group] * p["SCALE"]          # true effects (N x 5)
-    eff_hat = EFFECT[guess]                   # predicted effects
+    eff_hat = EFFECT[guess].astype(float)     # predicted effects
+    belief = (spec or {}).get("belief")
+    if belief is not None:
+        # Wrong or weak platform beliefs about mood effects (robustness test).
+        # A separate random stream keeps every other draw identical.
+        brng = np.random.default_rng(int(seed) + 99991)
+        kind, val = belief
+        if kind == "noise":        # multiplicative error on each user x type estimate
+            eff_hat = eff_hat * (1 + brng.normal(0, val, size=eff_hat.shape))
+        elif kind == "shrink":     # platform underestimates every effect
+            eff_hat = eff_hat * val
+        elif kind == "flip":       # wrong sign for a share of users
+            eff_hat = np.where((brng.random(N) < val)[:, None], -eff_hat, eff_hat)
+        elif kind == "pooled":     # one population-average estimate for everyone
+            eff_hat = np.tile(GROUP_SHARE @ EFFECT, (N, 1))
+        elif kind == "random":     # estimates unrelated to the truth
+            eff_hat = brng.normal(0, EFFECT.std(), size=eff_hat.shape)
+        elif kind == "values":     # mood term switched off; stated values only
+            eff_hat = np.zeros_like(eff_hat)
+        else:
+            raise ValueError(kind)
     use = np.zeros((T, N))
+    eng = np.zeros((T, N))
     rows = np.arange(N)[:, None]
     for t in range(T):
         if policy == "NONE":
             n_items = np.zeros(N)
+            n_eng = np.zeros(N)
             dW = np.zeros(N)
         else:
             items = rng.choice(5, size=(N, M), p=PREVAL)
@@ -119,8 +141,8 @@ def run(policy, seed, lam=1.0, scale=None, return_agents=False, spec=None):
                 score = pe - (2.0 * harmed * (items == 2) if spec["guard"] else 0.0)
                 order = np.argsort(-score, axis=1)
             else:  # WAR objective: engagement + stated value + predicted mood effect
-                what = eff_hat[rows, items] / np.abs(EFFECT).max()
-                score = pe + lam * (0.5 * STATED[items] + 0.5 * what)
+                mood_hat = eff_hat[rows, items] / np.abs(EFFECT).max()
+                score = pe + lam * (0.5 * STATED[items] + 0.5 * mood_hat)
                 if spec["guard"]:
                     # guardrail: predicted-harmed users see far less comparison
                     score = score - 2.0 * harmed * (items == 2)
@@ -129,6 +151,7 @@ def run(policy, seed, lam=1.0, scale=None, return_agents=False, spec=None):
             pe = np.take_along_axis(pe, order, axis=1)
             active = np.ones(N, bool)
             n_items = np.zeros(N)
+            n_eng = np.zeros(N)
             dW = np.zeros(N)
             peer_mood = (A @ W) / np.maximum(deg, 1)
             use_cue = spec["session"] == "cue"
@@ -143,6 +166,7 @@ def run(policy, seed, lam=1.0, scale=None, return_agents=False, spec=None):
                 e = e + (k == 0) * PEER_W * p["SCALE"] * peer_mood
                 dW += active * w_item * e
                 n_items += active
+                n_eng += active * engaged
                 cont = np.where(engaged, p["CONT_ENG"], p["CONT_SKIP"])
                 if use_cue and j + 1 >= p["BUDGET"]:
                     cont = cont * p["CUE"]
@@ -153,7 +177,9 @@ def run(policy, seed, lam=1.0, scale=None, return_agents=False, spec=None):
         W = (W + dW + p["THETA"] * (W0 - W)
              + rng.normal(0, p["SIGMA"], N))
         use[t] = n_items
+        eng[t] = n_eng
     mean_use = use[-30:].mean(axis=0)
+    mean_eng = eng[-30:].mean(axis=0)
     dW_total = W - W0
     out = dict(
         policy=policy, seed=int(seed), lam=lam,
@@ -168,7 +194,8 @@ def run(policy, seed, lam=1.0, scale=None, return_agents=False, spec=None):
     )
     if return_agents:
         out["agents"] = dict(group=group.tolist(), dW=dW_total.tolist(),
-                             use=mean_use.tolist())
+                             use=mean_use.tolist(), engaged=mean_eng.tolist(),
+                             W=W.tolist(), W0=W0.tolist())
     return out
 
 
