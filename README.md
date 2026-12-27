@@ -1,6 +1,6 @@
 # Digital Youth Culture and Mental Well-Being: An Agent-Based Computational Analysis
 
-Code and data for the paper by Mousumi Saha, Gulshan Kumar, Rahul Saha, and Brady Lund.
+
 
 The repository contains two agent-based models of adolescents on peer networks and three secondary analyses of published U.S. data:
 
